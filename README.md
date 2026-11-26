@@ -36,7 +36,7 @@ Tarjeta de pre-permiso
         ▼
 GeoHelper.obtenerUbicacion()
         │
-        ├── éxito ──► coordenadas + margen ──► badge de precisión
+        ├── éxito ──► coordenadas + margen ──► estado de precisión
         │
         └── error ──► PERMISO / TIMEOUT / SIN_SENAL
                           │
