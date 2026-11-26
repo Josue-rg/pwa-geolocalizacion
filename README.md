@@ -72,7 +72,7 @@ Abre <http://localhost:8080>. No abras el `index.html` con doble clic: con
 | Permiso concedido | Acepta el diálogo del navegador. |
 | Permiso denegado | Bloquea la ubicación desde el candado de la barra y recarga. |
 | Sin señal | DevTools → Sensors → Location → *Location unavailable*. |
-| Zona manual | Pulsa “Elegir zona manualmente” en cualquier momento. |
+| Zona manual | Pulsa “Usar zona manual” en cualquier momento. |
 | Sin conexión | DevTools → Network → Offline y recarga: el shell sale del caché. |
 
 En Chrome/Edge: **DevTools → ⋮ → More tools → Sensors → Location** permite

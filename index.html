@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
-  <meta name="description" content="Práctica de geolocalización en una PWA: pre-permiso, ubicación y plan B con zonas manuales.">
-  <title>Mi Ubicación · Práctica PWA</title>
+  <meta name="description" content="Prueba de geolocalización en una PWA: permiso previo, precisión y zonas manuales.">
+  <title>Mi Ubicación</title>
 
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
@@ -24,197 +24,103 @@
       <span>Mi Ubicación</span>
     </a>
 
-    <span id="permiso-badge" class="badge">Consultando permiso…</span>
+    <span id="permiso-badge" class="badge">Consultando…</span>
   </header>
 
-  <main class="wrap">
+  <main class="app">
     <section class="hero">
-      <p class="eyebrow">Práctica · Geolocalización</p>
-      <h1>Tu ubicación,<br>con permiso.</h1>
-      <p class="lead">
-        El navegador puede calcular dónde estás con GPS, Wi-Fi o tu red móvil.
-        Aquí decides si lo compartes y entiendes qué tan exacto es el resultado.
-      </p>
+      <h1>¿Dónde estás?</h1>
+      <p>Mira qué tan precisa es tu ubicación.</p>
     </section>
 
-    <div class="layout">
-      <div class="flow">
+    <!-- Pre-permiso: primero explicamos, después pedimos. -->
+    <section id="vista-permiso" class="card card-consent" aria-labelledby="titulo-permiso">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </span>
 
-        <!-- 1. Tarjeta de pre-permiso: primero explicamos, después pedimos. -->
-        <section id="vista-permiso" class="card card-consent" aria-labelledby="titulo-permiso">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path>
-              <circle cx="12" cy="10" r="2.5"></circle>
-            </svg>
-          </span>
+      <h2 id="titulo-permiso">Comparte tu ubicación</h2>
+      <p>Solo se muestra aquí. No se guarda.</p>
 
-          <h2 id="titulo-permiso">Antes de abrir el diálogo</h2>
-          <p>
-            Vamos a pedirle permiso a tu navegador para leer tu ubicación.
-            Se usa solo para mostrarte tu posición en esta pantalla: no se guarda
-            ni se envía a ningún servidor.
-          </p>
+      <p id="aviso-permiso" class="notice" hidden></p>
 
-          <ul class="checklist">
-            <li>
-              <span class="check" aria-hidden="true">✓</span>
-              Puedes negarte y elegir una zona manual.
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">✓</span>
-              En iPhone, el permiso se pide solo cuando tocas el botón.
-            </li>
-            <li>
-              <span class="check" aria-hidden="true">✓</span>
-              Puedes revocarlo cuando quieras desde el candado del navegador.
-            </li>
-          </ul>
+      <div class="actions">
+        <button id="btn-permitir" class="btn btn-primary" type="button">
+          Permitir ubicación
+        </button>
+        <button id="btn-manual" class="btn btn-ghost" type="button">
+          Usar zona manual
+        </button>
+      </div>
+    </section>
 
-          <p id="aviso-permiso" class="notice" hidden></p>
+    <!-- Mientras el navegador responde. -->
+    <section id="vista-cargando" class="card state-card" role="status" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <h2>Buscando…</h2>
+      <p>Consultando GPS, Wi-Fi o red.</p>
+    </section>
 
-          <div class="actions">
-            <button id="btn-permitir" class="btn btn-primary" type="button">
-              Permitir ubicación
-            </button>
-            <button id="btn-manual" class="btn btn-ghost" type="button">
-              Elegir zona manualmente
-            </button>
-          </div>
-
-          <p class="fineprint">
-            Consejo: en una laptop sin GPS el navegador puede tardar o fallar.
-            En ese caso usa “Reintentar sin GPS” o una zona manual.
-          </p>
-        </section>
-
-        <!-- 2. Mientras el navegador responde. -->
-        <section id="vista-cargando" class="card state-card" role="status" hidden>
-          <span class="spinner" aria-hidden="true"></span>
-          <h2>Buscando tu ubicación…</h2>
-          <p>
-            El navegador está consultando el GPS, el Wi-Fi o la red.
-            En una laptop sin GPS puede tardar hasta 10 segundos.
-          </p>
-        </section>
-
-        <!-- 3. Resultado: coordenadas + diagnóstico de precisión. -->
-        <section id="vista-resultado" class="card" aria-live="polite" hidden>
-          <div class="result-head">
-            <span id="precision-badge" class="badge">Precisión</span>
-            <button id="btn-otra-vez" class="link-btn" type="button">Actualizar</button>
-          </div>
-
-          <h2 id="resultado-titulo">Esto es lo que ve el navegador</h2>
-          <p id="coords" class="coords">—</p>
-          <p id="margen" class="margen">—</p>
-          <p id="explicacion" class="explicacion"></p>
-
-          <div class="actions">
-            <a id="mapa" class="btn btn-primary" href="#" target="_blank" rel="noopener">
-              Ver en el mapa
-            </a>
-            <button id="btn-zona-resultado" class="btn btn-ghost" type="button">
-              Usar una zona
-            </button>
-          </div>
-
-          <p class="fineprint">
-            El enlace abre OpenStreetMap en otra pestaña. Ahí sí se comparten
-            las coordenadas con ese servicio.
-          </p>
-        </section>
-
-        <!-- 4. Error: siempre con una salida manual. -->
-        <section id="vista-error" class="card card-error" role="alert" hidden>
-          <span class="card-icon card-icon-error" aria-hidden="true">!</span>
-          <h2 id="error-titulo">No pudimos ubicarte</h2>
-          <p id="error-texto"></p>
-
-          <div class="actions">
-            <button id="btn-reintentar" class="btn btn-primary" type="button">
-              Reintentar sin GPS
-            </button>
-            <button id="btn-zona-error" class="btn btn-ghost" type="button">
-              Elegir zona manual
-            </button>
-          </div>
-        </section>
-
-        <!-- 5. Plan B: selector manual de zona. -->
-        <section id="vista-zonas" class="card" hidden>
-          <h2>Elige una zona</h2>
-          <p>
-            Si no quieres compartir tu ubicación, elige una zona de ejemplo.
-            La app seguirá funcionando con esas coordenadas.
-          </p>
-
-          <div id="zone-grid" class="zone-grid"></div>
-
-          <button id="btn-volver-zonas" class="link-btn" type="button">
-            ← Volver
-          </button>
-        </section>
-
+    <!-- Resultado + diagnóstico de precisión. -->
+    <section id="vista-resultado" class="card" aria-live="polite" hidden>
+      <div class="result-head">
+        <span id="precision-badge" class="badge">Precisión</span>
+        <button id="btn-otra-vez" class="link-btn" type="button">Actualizar</button>
       </div>
 
-      <aside class="side">
-        <section class="card side-card">
-          <h2>Cómo se calcula</h2>
-          <ul class="scale">
-            <li>
-              <span class="scale-dot alta" aria-hidden="true"></span>
-              <div>
-                <strong>≤ 50 m</strong>
-                <span>GPS de alta precisión</span>
-              </div>
-            </li>
-            <li>
-              <span class="scale-dot media" aria-hidden="true"></span>
-              <div>
-                <strong>≤ 500 m</strong>
-                <span>Wi-Fi o antenas</span>
-              </div>
-            </li>
-            <li>
-              <span class="scale-dot baja" aria-hidden="true"></span>
-              <div>
-                <strong>&gt; 500 m</strong>
-                <span>Dirección IP</span>
-              </div>
-            </li>
-          </ul>
+      <div class="result-body">
+        <div id="accuracy-dial" class="accuracy-dial geo-manual">
+          <span id="margen" class="accuracy-value">—</span>
+          <span id="accuracy-caption" class="accuracy-caption">margen</span>
+        </div>
 
-          <p class="fineprint">
-            El navegador devuelve <code>coords.accuracy</code>: el radio de error
-            en metros. No es una calle exacta, es un círculo de confianza.
-          </p>
-        </section>
+        <div class="result-info">
+          <p id="coords" class="coords">—</p>
+          <p id="explicacion" class="explicacion"></p>
+        </div>
+      </div>
 
-        <section class="card side-card">
-          <h2>Ten en cuenta</h2>
-          <ul class="tips">
-            <li>
-              <strong>iPhone:</strong> Safari exige un toque real del usuario.
-              La PWA instalada guarda su permiso aparte del navegador.
-            </li>
-            <li>
-              <strong>Laptop sin GPS:</strong> usa Wi-Fi o IP. El margen puede
-              ser de cientos de metros o kilómetros.
-            </li>
-            <li>
-              <strong>Contexto seguro:</strong> la ubicación solo funciona en
-              HTTPS o en <code>localhost</code>.
-            </li>
-          </ul>
-        </section>
-      </aside>
-    </div>
+      <div class="actions">
+        <a id="mapa" class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          Abrir mapa
+        </a>
+        <button id="btn-zona-resultado" class="btn btn-ghost" type="button">
+          Cambiar zona
+        </button>
+      </div>
+    </section>
+
+    <!-- Error con salida manual. -->
+    <section id="vista-error" class="card card-error" role="alert" hidden>
+      <span class="card-icon card-icon-error" aria-hidden="true">!</span>
+      <h2 id="error-titulo">No pudimos ubicarte</h2>
+      <p id="error-texto"></p>
+
+      <div class="actions">
+        <button id="btn-reintentar" class="btn btn-primary" type="button">
+          Reintentar sin GPS
+        </button>
+        <button id="btn-zona-error" class="btn btn-ghost" type="button">
+          Elegir zona
+        </button>
+      </div>
+    </section>
+
+    <!-- Plan B: selector manual de zona. -->
+    <section id="vista-zonas" class="card" hidden>
+      <h2>Elige una zona</h2>
+      <p>Coordenadas de ejemplo para probar sin GPS.</p>
+
+      <div id="zone-grid" class="zone-grid"></div>
+
+      <button id="btn-volver-zonas" class="link-btn" type="button">
+        ← Volver
+      </button>
+    </section>
   </main>
-
-  <footer class="footer">
-    <p>Práctica de geolocalización · JavaScript vanilla · Sin librerías</p>
-  </footer>
 
   <script src="./geo-helper.js"></script>
   <script src="./app.js"></script>

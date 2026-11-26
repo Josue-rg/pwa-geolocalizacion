@@ -1,6 +1,5 @@
 /* ============================================================
-   styles.css · Práctica de geolocalización
-   Sin frameworks, sin fuentes externas.
+   styles.css · app de geolocalización
    ============================================================ */
 
 :root {
@@ -16,8 +15,7 @@
   --amber-soft: #fdf1df;
   --red: #b42318;
   --red-soft: #fdecea;
-  --radius: 20px;
-  --shadow: 0 10px 30px rgba(20, 32, 29, 0.06);
+  --shadow: 0 18px 50px rgba(20, 32, 29, 0.08);
   --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
@@ -43,11 +41,11 @@ body {
   line-height: 1.5;
   background-color: var(--bg);
   background-image:
-    radial-gradient(900px 500px at 8% -10%, rgba(15, 118, 110, 0.1), transparent 60%),
-    radial-gradient(700px 500px at 100% 0%, rgba(180, 83, 9, 0.07), transparent 60%),
-    linear-gradient(rgba(20, 32, 29, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 32, 29, 0.035) 1px, transparent 1px);
-  background-size: auto, auto, 32px 32px, 32px 32px;
+    radial-gradient(780px 420px at 50% -12%, rgba(15, 118, 110, 0.14), transparent 65%),
+    radial-gradient(600px 380px at 100% 100%, rgba(180, 83, 9, 0.06), transparent 70%),
+    linear-gradient(rgba(20, 32, 29, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 32, 29, 0.03) 1px, transparent 1px);
+  background-size: auto, auto, 28px 28px, 28px 28px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,20 +58,13 @@ body {
    Barra superior
    ------------------------------------------------------------ */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  max-width: none;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 16px max(24px, calc((100vw - 1120px) / 2 + 24px));
-  background: rgba(244, 241, 233, 0.84);
-  border-bottom: 1px solid rgba(20, 32, 29, 0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 22px 20px 6px;
 }
 
 .brand {
@@ -94,7 +85,7 @@ body {
   color: #fff;
   background: var(--teal);
   border-radius: 12px;
-  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.24);
 }
 
 .brand-mark svg {
@@ -105,70 +96,39 @@ body {
 /* ------------------------------------------------------------
    Estructura
    ------------------------------------------------------------ */
-.wrap {
-  max-width: 1120px;
+.app {
+  max-width: 640px;
   margin: 0 auto;
-  padding: 0 24px 48px;
+  padding: 0 20px 56px;
 }
 
 .hero {
-  max-width: 760px;
-  padding: 46px 0 30px;
-}
-
-.eyebrow {
-  margin: 0 0 12px;
-  color: var(--teal);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  padding: 34px 4px 22px;
 }
 
 h1 {
-  margin: 0 0 20px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-size: clamp(2.4rem, 8vw, 3.5rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
 
-.lead {
-  max-width: 58ch;
+.hero p {
   margin: 0;
   color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.65;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
-  gap: 22px;
-  align-items: start;
-}
-
-.flow {
-  display: grid;
-  gap: 18px;
-}
-
-.side {
-  position: sticky;
-  top: 84px;
-  display: grid;
-  gap: 18px;
+  font-size: 0.98rem;
 }
 
 /* ------------------------------------------------------------
    Tarjetas
    ------------------------------------------------------------ */
 .card {
-  padding: clamp(22px, 4vw, 34px);
+  padding: 28px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 24px;
   box-shadow: var(--shadow);
   animation: rise 0.28s ease both;
 }
@@ -181,79 +141,45 @@ h1 {
 .card-consent::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: linear-gradient(180deg, var(--teal), #2dd4bf);
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), #2dd4bf);
 }
 
 .card h2 {
-  margin: 0 0 10px;
-  font-size: 1.18rem;
+  margin: 0 0 6px;
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .card p {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .card-icon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   margin-bottom: 18px;
   color: var(--teal-dark);
   background: var(--teal-soft);
-  border-radius: 16px;
+  border-radius: 18px;
 }
 
 .card-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
 }
 
 .card-icon-error {
   color: var(--red);
   background: var(--red-soft);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 800;
-}
-
-/* ------------------------------------------------------------
-   Listas
-   ------------------------------------------------------------ */
-.checklist {
-  display: grid;
-  gap: 10px;
-  margin: 20px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.checklist li {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  color: var(--ink);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
-.check {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  margin-top: 1px;
-  color: var(--teal-dark);
-  background: var(--teal-soft);
-  border-radius: 50%;
-  font-size: 0.72rem;
-  font-weight: 700;
 }
 
 /* ------------------------------------------------------------
@@ -270,10 +196,10 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 18px;
+  min-height: 48px;
+  padding: 0 20px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 13px;
   font-family: inherit;
   font-size: 0.94rem;
   font-weight: 600;
@@ -291,7 +217,7 @@ h1 {
 .btn-primary {
   color: #fff;
   background: var(--teal);
-  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.18);
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.2);
 }
 
 .btn-primary:hover {
@@ -320,7 +246,7 @@ h1 {
   background: none;
   border: 0;
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: underline;
@@ -339,33 +265,17 @@ button:focus-visible {
 }
 
 /* ------------------------------------------------------------
-   Avisos y notas
+   Avisos
    ------------------------------------------------------------ */
 .notice {
-  margin: 18px 0 0;
-  padding: 12px 14px;
-  color: #7a271a;
+  margin-top: 16px !important;
+  padding: 11px 13px;
+  color: #7a271a !important;
   background: var(--red-soft);
   border: 1px solid #f3c6c0;
   border-radius: 12px;
-  font-size: 0.86rem;
-  line-height: 1.55;
-}
-
-.fineprint {
-  margin: 16px 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.55;
-}
-
-code {
-  padding: 1px 5px;
-  color: var(--ink);
-  background: #eef1ec;
-  border-radius: 5px;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.86em;
+  font-size: 0.82rem;
+  line-height: 1.45 !important;
 }
 
 /* ------------------------------------------------------------
@@ -379,7 +289,7 @@ code {
   color: var(--muted);
   background: #eceee9;
   border-radius: 999px;
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -394,39 +304,117 @@ code {
   opacity: 0.75;
 }
 
-.badge-ok {
+.badge-ok,
+.badge.geo-alta {
   color: #146c43;
   background: #e4f4ea;
 }
 
-.badge-warn {
+.badge-warn,
+.badge.geo-media {
   color: #9a4a08;
   background: var(--amber-soft);
 }
 
-.badge-bad {
+.badge-bad,
+.badge.geo-baja {
   color: #a52a1f;
   background: var(--red-soft);
 }
 
-.geo-alta {
-  color: #146c43;
-  background: #e4f4ea;
-}
-
-.geo-media {
-  color: #9a4a08;
-  background: var(--amber-soft);
-}
-
-.geo-baja {
-  color: #a52a1f;
-  background: var(--red-soft);
-}
-
-.geo-manual {
+.badge.geo-manual {
   color: #45524d;
   background: #eef1f0;
+}
+
+/* ------------------------------------------------------------
+   Resultado
+   ------------------------------------------------------------ */
+.result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.result-body {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.accuracy-dial {
+  display: flex;
+  flex: 0 0 124px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 124px;
+  height: 124px;
+  color: var(--muted);
+  background: #f7f8f4;
+  border: 7px solid var(--line);
+  border-radius: 50%;
+}
+
+.accuracy-dial.geo-alta {
+  color: #146c43;
+  background: #eaf7ef;
+  border-color: #15803d;
+}
+
+.accuracy-dial.geo-media {
+  color: #9a4a08;
+  background: #fff7ea;
+  border-color: #d97706;
+}
+
+.accuracy-dial.geo-baja {
+  color: #a52a1f;
+  background: var(--red-soft);
+  border-color: #dc2626;
+}
+
+.accuracy-dial.geo-manual {
+  color: #45524d;
+  background: #f1f4f2;
+  border-color: #9aa8a2;
+}
+
+.accuracy-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.accuracy-caption {
+  margin-top: 7px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.result-info {
+  min-width: 0;
+}
+
+.coords {
+  margin: 0 0 6px !important;
+  color: var(--ink) !important;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.96rem;
+  line-height: 1.65 !important;
+  white-space: pre-line;
+}
+
+.explicacion {
+  margin: 0 !important;
+  font-size: 0.82rem;
 }
 
 /* ------------------------------------------------------------
@@ -436,56 +424,24 @@ code {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 44px;
-  padding-bottom: 44px;
+  padding-top: 38px;
+  padding-bottom: 38px;
   text-align: center;
 }
 
 .state-card p {
-  max-width: 46ch;
+  margin-top: 4px;
+  font-size: 0.9rem;
 }
 
 .spinner {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 20px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 18px;
   border: 3px solid var(--teal-soft);
   border-top-color: var(--teal);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
-}
-
-/* ------------------------------------------------------------
-   Resultado
-   ------------------------------------------------------------ */
-.result-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.coords {
-  padding: 14px 16px;
-  color: var(--ink) !important;
-  background: #f7f8f4;
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: clamp(1.05rem, 3vw, 1.25rem);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.margen {
-  color: var(--ink) !important;
-  font-size: 1rem;
-  font-weight: 600;
-}
-
-.explicacion {
-  margin-bottom: 0 !important;
 }
 
 /* ------------------------------------------------------------
@@ -495,22 +451,26 @@ code {
   border-color: #f0cfc9;
 }
 
+.card-error .actions {
+  margin-top: 22px;
+}
+
 /* ------------------------------------------------------------
-   Zonas manuales
+   Zonas
    ------------------------------------------------------------ */
 .zone-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 10px;
-  margin: 20px 0 18px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 9px;
+  margin: 20px 0 16px;
 }
 
 .zone-btn {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   align-items: flex-start;
-  padding: 14px 16px;
+  padding: 13px 15px;
   color: var(--ink);
   background: #fbfbf8;
   border: 1px solid var(--line);
@@ -522,116 +482,18 @@ code {
 }
 
 .zone-btn strong {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
 .zone-btn span {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
 
 .zone-btn:hover {
   background: var(--teal-soft);
   border-color: var(--teal);
-}
-
-/* ------------------------------------------------------------
-   Columna lateral
-   ------------------------------------------------------------ */
-.side-card {
-  padding: 24px;
-}
-
-.side-card h2 {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.scale {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.scale li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.scale-dot {
-  flex: 0 0 auto;
-  width: 10px;
-  height: 10px;
-  margin-top: 5px;
-  border-radius: 50%;
-}
-
-.scale-dot.alta {
-  background: #15803d;
-  box-shadow: 0 0 0 4px #e4f4ea;
-}
-
-.scale-dot.media {
-  background: #b45309;
-  box-shadow: 0 0 0 4px var(--amber-soft);
-}
-
-.scale-dot.baja {
-  background: #b42318;
-  box-shadow: 0 0 0 4px var(--red-soft);
-}
-
-.scale strong {
-  display: block;
-  font-size: 0.92rem;
-}
-
-.scale span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.tips {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tips li {
-  padding-left: 14px;
-  color: var(--muted);
-  border-left: 2px solid var(--teal-soft);
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-
-.tips strong {
-  color: var(--ink);
-}
-
-/* ------------------------------------------------------------
-   Pie
-   ------------------------------------------------------------ */
-.footer {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 24px 40px;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
-.footer p {
-  margin: 0;
 }
 
 /* ------------------------------------------------------------
@@ -657,59 +519,50 @@ code {
 /* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  .side {
-    position: static;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero {
-    padding-top: 34px;
-  }
-}
-
-@media (max-width: 620px) {
+@media (max-width: 640px) {
   .topbar {
-    padding: 12px 16px;
+    padding: 18px 16px 4px;
   }
 
-  .wrap {
-    padding: 0 16px 40px;
+  .app {
+    padding: 0 16px 44px;
   }
 
   .hero {
-    padding: 28px 0 22px;
+    padding: 26px 4px 18px;
   }
 
-  h1 {
-    font-size: clamp(2.35rem, 11vw, 3.2rem);
+  .card {
+    padding: 22px;
+    border-radius: 22px;
   }
 
   .actions .btn {
     width: 100%;
   }
+}
 
-  .side {
-    grid-template-columns: 1fr;
+@media (max-width: 420px) {
+  .accuracy-dial {
+    flex-basis: 104px;
+    width: 104px;
+    height: 104px;
+    border-width: 6px;
   }
 
-  .card {
-    padding: 22px;
+  .accuracy-value {
+    font-size: 1.18rem;
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 360px) {
   .brand > span:last-child {
     display: none;
   }
 
   .badge {
     padding: 6px 10px;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
   }
 }
 

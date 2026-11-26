@@ -25,7 +25,8 @@ var btnZonaError = document.getElementById('btn-zona-error');
 var btnVolverZonas = document.getElementById('btn-volver-zonas');
 
 var precisionBadge = document.getElementById('precision-badge');
-var resultadoTitulo = document.getElementById('resultado-titulo');
+var accuracyDial = document.getElementById('accuracy-dial');
+var accuracyCaption = document.getElementById('accuracy-caption');
 var coordsTexto = document.getElementById('coords');
 var margenTexto = document.getElementById('margen');
 var explicacionTexto = document.getElementById('explicacion');
@@ -64,8 +65,7 @@ function actualizarBadge(estado) {
   } else if (estado === 'denied') {
     badgePermiso.textContent = 'Permiso bloqueado';
     badgePermiso.className = 'badge badge-bad';
-    avisoPermiso.textContent = 'El navegador ya tiene bloqueado el permiso para este sitio. ' +
-      'Puedes desbloquearlo desde el candado de la barra de direcciones o seguir con una zona manual.';
+    avisoPermiso.textContent = 'Permiso bloqueado. Desbloquéalo desde el candado o usa una zona.';
     avisoPermiso.hidden = false;
     btnPermitir.textContent = 'Volver a intentar';
   } else if (estado === 'prompt') {
@@ -76,7 +76,7 @@ function actualizarBadge(estado) {
   } else if (estado === 'sin-soporte') {
     badgePermiso.textContent = 'Sin geolocalización';
     badgePermiso.className = 'badge badge-bad';
-    avisoPermiso.textContent = 'Este navegador no tiene geolocalización. Puedes elegir una zona manual.';
+    avisoPermiso.textContent = 'Sin geolocalización. Usa una zona manual.';
     avisoPermiso.hidden = false;
     btnPermitir.disabled = true;
   } else {
@@ -118,24 +118,33 @@ function pedirUbicacion(altaPrecision) {
 // ------------------------------------------------------------
 function pintarResultado(datos) {
   var esManual = datos.origen === 'manual';
+  var cortos = {
+    alta: 'Calculado por GPS.',
+    media: 'Wi-Fi o antenas.',
+    baja: 'Dirección IP.',
+    manual: 'Coordenadas de ejemplo.'
+  };
 
   precisionBadge.className = 'badge ' + datos.precision.clase;
   precisionBadge.textContent = datos.precision.texto;
 
-  resultadoTitulo.textContent = esManual
-    ? 'Zona elegida a mano'
-    : 'Esto es lo que ve el navegador';
+  accuracyDial.className = 'accuracy-dial ' + datos.precision.clase;
 
   coordsTexto.textContent = 'Lat ' + Number(datos.lat).toFixed(5) +
-    ' · Lon ' + Number(datos.lon).toFixed(5);
+    '\nLon ' + Number(datos.lon).toFixed(5);
 
   if (typeof datos.accuracy === 'number' && isFinite(datos.accuracy)) {
-    margenTexto.textContent = 'Margen de error: ±' + Math.round(datos.accuracy) + ' m';
+    margenTexto.textContent = '±' + Math.round(datos.accuracy) + ' m';
+    accuracyCaption.textContent = 'margen';
   } else {
-    margenTexto.textContent = 'Margen de error: no aplica (zona manual)';
+    margenTexto.textContent = '—';
+    accuracyCaption.textContent = 'sin GPS';
   }
 
-  explicacionTexto.textContent = datos.precision.detalle;
+  explicacionTexto.textContent = esManual
+    ? 'Coordenadas de ejemplo.'
+    : (cortos[datos.precision.nivel] || datos.precision.detalle);
+
   enlaceMapa.href = urlMapa(datos.lat, datos.lon);
 }
 
@@ -152,30 +161,25 @@ function urlMapa(lat, lon) {
 // ------------------------------------------------------------
 function pintarError(error) {
   var titulos = {
-    PERMISO: 'El permiso está bloqueado',
-    TIMEOUT: 'El navegador tardó demasiado',
-    SIN_SENAL: 'No pudimos calcular tu posición',
-    SIN_SOPORTE: 'Este navegador no tiene GPS',
+    PERMISO: 'Permiso bloqueado',
+    TIMEOUT: 'Tardó demasiado',
+    SIN_SENAL: 'Sin señal',
+    SIN_SOPORTE: 'Sin geolocalización',
     DESCONOCIDO: 'Algo salió mal'
   };
 
   errorTitulo.textContent = titulos[error.codigo] || titulos.DESCONOCIDO;
 
   if (error.codigo === 'PERMISO') {
-    errorTexto.textContent = 'No nos diste acceso a la ubicación. Puedes desbloquearlo ' +
-      'desde el candado de la barra de direcciones o seguir con una zona manual. ' +
-      'En iPhone revisa Ajustes > Safari > Ubicación: la PWA instalada tiene su propio permiso.';
+    errorTexto.textContent = 'Bloqueaste el permiso. Desbloquéalo desde el candado o usa una zona.';
   } else if (error.codigo === 'TIMEOUT') {
-    errorTexto.textContent = 'El navegador no respondió a tiempo. Es común en laptops sin GPS. ' +
-      'Reintenta sin exigir alta precisión o elige una zona.';
+    errorTexto.textContent = 'El navegador tardó demasiado. Prueba sin GPS o usa una zona.';
   } else if (error.codigo === 'SIN_SENAL') {
-    errorTexto.textContent = 'El navegador no encontró ninguna fuente de ubicación. ' +
-      'Reintenta sin GPS o elige una zona.';
+    errorTexto.textContent = 'No se encontró señal. Prueba sin GPS o usa una zona.';
   } else if (error.codigo === 'SIN_SOPORTE') {
-    errorTexto.textContent = 'Este navegador no tiene geolocalización. ' +
-      'Puedes seguir con una zona manual.';
+    errorTexto.textContent = 'Este navegador no tiene geolocalización. Usa una zona.';
   } else {
-    errorTexto.textContent = error.message + ' Puedes reintentar o elegir una zona.';
+    errorTexto.textContent = error.message + ' Prueba otra vez.';
   }
 
   var sinReintento = error.codigo === 'PERMISO' || error.codigo === 'SIN_SOPORTE';

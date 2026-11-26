@@ -106,7 +106,7 @@ var GeoHelper = (function () {
     if (margen <= 500) {
       return {
         nivel: 'media',
-        texto: 'Ubicación aproximada (Wi-Fi)',
+        texto: 'Aproximada (Wi-Fi)',
         clase: 'geo-media',
         detalle: 'Margen de ±' + Math.round(margen) + ' m. Se apoyó en Wi-Fi o antenas de telefonía.'
       };
@@ -114,7 +114,7 @@ var GeoHelper = (function () {
 
     return {
       nivel: 'baja',
-      texto: 'Ubicación muy aproximada (IP)',
+      texto: 'Muy aproximada (IP)',
       clase: 'geo-baja',
       detalle: 'Margen de ±' + Math.round(margen) + ' m. Sin GPS, calculada por la dirección IP.'
     };
