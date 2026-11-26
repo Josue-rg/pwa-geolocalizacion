@@ -24,10 +24,11 @@
         </span>
         <h1>Mi Ubicación</h1>
       </div>
+      <!-- A3 / A4. Estado del permiso (no abre el diálogo nativo). -->
       <span id="permiso-badge" class="badge">Consultando…</span>
     </header>
 
-    <!-- Pre-permiso: primero explicamos, después pedimos. -->
+    <!-- A1 / B1. Pre-permiso: primero explicamos, después pedimos. -->
     <section id="vista-permiso" class="card" aria-labelledby="titulo-permiso">
       <h2 id="titulo-permiso">Comparte tu ubicación</h2>
       <p>Solo se muestra aquí. No se guarda.</p>
@@ -44,14 +45,14 @@
       </div>
     </section>
 
-    <!-- Mientras el navegador responde. -->
+    <!-- B3. Se muestra mientras el navegador responde. -->
     <section id="vista-cargando" class="card state-card" role="status" hidden>
       <span class="spinner" aria-hidden="true"></span>
       <h2>Buscando…</h2>
       <p>Consultando GPS, Wi-Fi o red.</p>
     </section>
 
-    <!-- Resultado + diagnóstico de precisión. -->
+    <!-- B8. Resultado + diagnóstico de precisión. -->
     <section id="vista-resultado" class="card" aria-live="polite" hidden>
       <div class="card-head">
         <h2>Resultado</h2>
@@ -87,7 +88,7 @@
       </div>
     </section>
 
-    <!-- Error con salida manual. -->
+    <!-- C2. Error con salida: reintentar o elegir zona. -->
     <section id="vista-error" class="card card-error" role="alert" hidden>
       <h2 id="error-titulo">No pudimos ubicarte</h2>
       <p id="error-texto"></p>
@@ -102,7 +103,7 @@
       </div>
     </section>
 
-    <!-- Plan B: selector manual de zona. -->
+    <!-- D1. Plan B: selector manual de zona. -->
     <section id="vista-zonas" class="card" hidden>
       <h2>Elige una zona</h2>
       <p>Coordenadas de ejemplo para probar sin GPS.</p>
@@ -115,6 +116,7 @@
     </section>
   </main>
 
+  <!-- geo-helper.js primero (define GeoHelper); app.js lo usa después. -->
   <script src="./geo-helper.js"></script>
   <script src="./app.js"></script>
 </body>

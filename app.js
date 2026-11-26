@@ -1,10 +1,12 @@
 // ============================================================
-// app.js
+// app.js — FLUJOS A (arranque/permiso), B (consulta),
+// C (errores), D (zonas manuales) y E (registro del SW)
 // Solo pinta la pantalla y conecta los botones.
 // La lógica de ubicación está en geo-helper.js.
 // Sin librerías y sin async/await.
 // ============================================================
 
+// A1. Las cinco tarjetas de la app; solo una se muestra a la vez.
 var vistas = {
   permiso: document.getElementById('vista-permiso'),
   cargando: document.getElementById('vista-cargando'),
@@ -40,12 +42,14 @@ var vistaPrevia = 'permiso';
 // ------------------------------------------------------------
 // Navegación entre tarjetas
 // ------------------------------------------------------------
+// A1. Navegación: oculta todas las tarjetas menos la pedida.
 function mostrarVista(nombre) {
   Object.keys(vistas).forEach(function (clave) {
     vistas[clave].hidden = clave !== nombre;
   });
 }
 
+// D1. Guarda de qué tarjeta vienes para que "Volver" regrese ahí.
 function abrirZonas(origen) {
   vistaPrevia = origen;
   mostrarVista('zonas');
@@ -54,6 +58,7 @@ function abrirZonas(origen) {
 // ------------------------------------------------------------
 // Estado del permiso (no abre el diálogo nativo)
 // ------------------------------------------------------------
+// A4. Pinta badge, aviso y texto del botón según el permiso.
 function actualizarBadge(estado) {
   if (estado === 'granted') {
     badgePermiso.textContent = 'Permiso concedido';
@@ -85,6 +90,7 @@ function actualizarBadge(estado) {
   }
 }
 
+// A3. Consulta el estado del permiso SIN abrir el diálogo nativo.
 function refrescarPermiso() {
   return GeoHelper.consultarPermiso().then(actualizarBadge);
 }
@@ -92,6 +98,7 @@ function refrescarPermiso() {
 // ------------------------------------------------------------
 // Petición de ubicación (siempre desde un clic del usuario)
 // ------------------------------------------------------------
+// B3. Muestra "cargando" y delega la consulta a GeoHelper.
 function pedirUbicacion(altaPrecision) {
   mostrarVista('cargando');
 
@@ -100,11 +107,13 @@ function pedirUbicacion(altaPrecision) {
     timeout: 10000
   })
     .then(function (datos) {
+      // B8. Éxito: se pinta el resultado y se refresca el badge.
       pintarResultado(datos);
       mostrarVista('resultado');
       refrescarPermiso();
     })
     .catch(function (error) {
+      // C2. Error: se pinta la tarjeta con la salida disponible.
       pintarError(error);
       mostrarVista('error');
       refrescarPermiso();
@@ -114,6 +123,7 @@ function pedirUbicacion(altaPrecision) {
 // ------------------------------------------------------------
 // Resultado
 // ------------------------------------------------------------
+// B8. Pinta precisión, coordenadas, margen y enlace al mapa.
 function pintarResultado(datos) {
   precisionBadge.className = 'status ' + datos.precision.clase;
   precisionBadge.textContent = datos.precision.texto;
@@ -130,6 +140,7 @@ function pintarResultado(datos) {
   enlaceMapa.href = urlMapa(datos.lat, datos.lon);
 }
 
+// B8. Arma el enlace a OpenStreetMap con las coordenadas.
 function urlMapa(lat, lon) {
   var la = Number(lat).toFixed(6);
   var lo = Number(lon).toFixed(6);
@@ -141,6 +152,7 @@ function urlMapa(lat, lon) {
 // ------------------------------------------------------------
 // Errores: cada uno explica qué pasó y ofrece una salida
 // ------------------------------------------------------------
+// C2. Traduce el código del error a título, texto y botones.
 function pintarError(error) {
   var titulos = {
     PERMISO: 'Permiso bloqueado',
@@ -177,6 +189,7 @@ function pintarError(error) {
 // ------------------------------------------------------------
 // Plan B: zonas manuales
 // ------------------------------------------------------------
+// D2. Crea un botón por zona. Se ejecuta una sola vez al iniciar.
 function cargarZonas() {
   GeoHelper.zonas().forEach(function (zona) {
     var boton = document.createElement('button');
@@ -192,6 +205,7 @@ function cargarZonas() {
     boton.appendChild(nombre);
     boton.appendChild(detalle);
 
+    // D3. Cada botón elige su zona y salta al resultado.
     boton.addEventListener('click', function () {
       usarZona(zona.id);
     });
@@ -200,6 +214,7 @@ function cargarZonas() {
   });
 }
 
+// D3. Busca la zona y la pinta como un resultado más (sin GPS).
 function usarZona(id) {
   var zona = GeoHelper.buscarZona(id);
 
@@ -207,6 +222,7 @@ function usarZona(id) {
     return;
   }
 
+  // D4. Resultado manual: sin margen real y con precisión "manual".
   pintarResultado({
     lat: zona.lat,
     lon: zona.lon,
@@ -227,31 +243,39 @@ function usarZona(id) {
 // ------------------------------------------------------------
 // Eventos
 // ------------------------------------------------------------
+// A2 / B1. Aquí se enganchan todos los botones de la interfaz.
 function conectarEventos() {
+  // B1. Único botón que dispara la consulta real (clic del usuario).
   btnPermitir.addEventListener('click', function () {
     pedirUbicacion(true);
   });
 
+  // D1. Plan B desde la tarjeta de permiso.
   btnManual.addEventListener('click', function () {
     abrirZonas('permiso');
   });
 
+  // B8. "Actualizar" repite la consulta con GPS.
   btnOtraVez.addEventListener('click', function () {
     pedirUbicacion(true);
   });
 
+  // D1. Plan B desde el resultado.
   btnZonaResultado.addEventListener('click', function () {
     abrirZonas('resultado');
   });
 
+  // C3. Reintento sin GPS (enableHighAccuracy: false).
   btnReintentar.addEventListener('click', function () {
     pedirUbicacion(false);
   });
 
+  // D1. Plan B desde el error.
   btnZonaError.addEventListener('click', function () {
     abrirZonas('error');
   });
 
+  // D4. Vuelve a la tarjeta de donde se abrió el selector.
   btnVolverZonas.addEventListener('click', function () {
     mostrarVista(vistaPrevia);
   });
@@ -260,6 +284,7 @@ function conectarEventos() {
 // ------------------------------------------------------------
 // Service Worker (la PWA funciona offline)
 // ------------------------------------------------------------
+// E1-E3. Registra el SW que cachea el shell (ver sw.js).
 function registrarSW() {
   if (!('serviceWorker' in navigator)) {
     return;
@@ -280,11 +305,13 @@ function registrarSW() {
 // ------------------------------------------------------------
 // Arranque
 // ------------------------------------------------------------
+// A2. Arranque: zonas, botones, estado del permiso y SW.
 function iniciar() {
   cargarZonas();
   conectarEventos();
 
   if (!GeoHelper.soportado()) {
+    // A4. Sin soporte no se puede pedir: se ofrece el plan B manual.
     actualizarBadge('sin-soporte');
     registrarSW();
     return;

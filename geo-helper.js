@@ -1,12 +1,13 @@
 // ============================================================
-// geo-helper.js
+// geo-helper.js — FLUJOS A (soporte/permiso), B (consulta),
+// C (errores) y D (zonas manuales)
 // Toda la lógica de ubicación vive aquí.
 // No toca el DOM: devuelve promesas y datos listos para pintar.
 // Sin librerías y sin async/await: solo new Promise + .then/.catch.
 // ============================================================
 
 var GeoHelper = (function () {
-  // Plan B: coordenadas de ejemplo (Cuernavaca, Morelos).
+  // D1. Plan B: coordenadas de ejemplo (Cuernavaca, Morelos).
   // No son una medición real: sirven para que la app siga funcionando
   // cuando no hay permiso, no hay GPS o el navegador tarda demasiado.
   var ZONAS = [
@@ -17,12 +18,12 @@ var GeoHelper = (function () {
     { id: 'poniente', nombre: 'Poniente', lat: 18.9250, lon: -99.2500 }
   ];
 
-  // ¿El navegador tiene geolocalización?
+  // A2. ¿El navegador expone la API de geolocalización?
   function soportado() {
     return 'geolocation' in navigator;
   }
 
-  // Consulta el estado del permiso SIN abrir el diálogo nativo.
+  // A3. Consulta el estado del permiso SIN abrir el diálogo nativo.
   // Devuelve: 'granted', 'prompt', 'denied' o 'desconocido'.
   // Safari antiguo no tiene navigator.permissions: por eso el catch.
   function consultarPermiso() {
@@ -45,7 +46,7 @@ var GeoHelper = (function () {
     }
   }
 
-  // Envuelve getCurrentPosition() en una promesa reutilizable.
+  // B4. Envuelve getCurrentPosition() en una promesa reutilizable.
   // opciones: { altaPrecision: true/false, timeout: ms, maximumAge: ms }
   // Devuelve: { lat, lon, accuracy, precision, momento, origen }
   function obtenerUbicacion(opciones) {
@@ -58,10 +59,12 @@ var GeoHelper = (function () {
         return;
       }
 
+      // B5. Aquí el navegador pide permiso y calcula la posición.
       navigator.geolocation.getCurrentPosition(
         function (posicion) {
           var coords = posicion.coords;
 
+          // B6. Éxito: coordenadas + precisión ya clasificada.
           resolver({
             lat: coords.latitude,
             lon: coords.longitude,
@@ -72,6 +75,7 @@ var GeoHelper = (function () {
           });
         },
         function (errorNativo) {
+          // C1. Error: se traduce a un código propio antes de salir.
           rechazar(normalizarError(errorNativo));
         },
         {
@@ -83,7 +87,7 @@ var GeoHelper = (function () {
     });
   }
 
-  // Traduce coords.accuracy (metros) a algo que se entienda en pantalla.
+  // B7. Convierte coords.accuracy (metros) en algo que se entienda.
   //   <= 50 m  -> GPS de alta precisión
   //   <= 500 m -> Wi-Fi / antenas
   //   > 500 m  -> dirección IP (muy aproximada)
@@ -120,7 +124,7 @@ var GeoHelper = (function () {
     };
   }
 
-  // Traduce los códigos del navegador a errores que la interfaz entiende.
+  // C1. Códigos nativos (1, 2, 3) → códigos que entiende app.js.
   function normalizarError(errorNativo) {
     var tabla = {
       1: { codigo: 'PERMISO', mensaje: 'No diste permiso o el navegador lo bloqueó.' },
@@ -139,6 +143,7 @@ var GeoHelper = (function () {
     return crearError(base.codigo, base.mensaje, errorNativo.code);
   }
 
+  // C1. Fábrica de errores con código propio (PERMISO, TIMEOUT, ...).
   function crearError(codigo, mensaje, codigoNativo) {
     var error = new Error(mensaje);
     error.codigo = codigo;
@@ -150,13 +155,14 @@ var GeoHelper = (function () {
     return error;
   }
 
-  // Copia de las zonas para el selector manual.
+  // D2. Copia de las zonas para no exponer el arreglo interno.
   function zonas() {
     return ZONAS.map(function (zona) {
       return { id: zona.id, nombre: zona.nombre, lat: zona.lat, lon: zona.lon };
     });
   }
 
+  // D3. Busca una zona por id; devuelve null si no existe.
   function buscarZona(id) {
     var encontrada = null;
 
