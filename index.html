@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#0f766e">
   <meta name="description" content="Prueba de geolocalización en una PWA: permiso previo, precisión y zonas manuales.">
   <title>Mi Ubicación</title>
 
@@ -13,14 +13,35 @@
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
-  <main class="container">
-    <header class="page-head">
-      <h1>Mi Ubicación</h1>
-      <span id="permiso-badge" class="badge">Consultando…</span>
-    </header>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </span>
+      <span>Mi Ubicación</span>
+    </a>
+
+    <span id="permiso-badge" class="badge">Consultando…</span>
+  </header>
+
+  <main class="app">
+    <section class="hero">
+      <h1>¿Dónde estás?</h1>
+      <p>Mira qué tan precisa es tu ubicación.</p>
+    </section>
 
     <!-- Pre-permiso: primero explicamos, después pedimos. -->
-    <section id="vista-permiso" class="card" aria-labelledby="titulo-permiso">
+    <section id="vista-permiso" class="card card-consent" aria-labelledby="titulo-permiso">
+      <span class="card-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+      </span>
+
       <h2 id="titulo-permiso">Comparte tu ubicación</h2>
       <p>Solo se muestra aquí. No se guarda.</p>
 
@@ -30,7 +51,7 @@
         <button id="btn-permitir" class="btn btn-primary" type="button">
           Permitir ubicación
         </button>
-        <button id="btn-manual" class="btn btn-secondary" type="button">
+        <button id="btn-manual" class="btn btn-ghost" type="button">
           Usar zona manual
         </button>
       </div>
@@ -45,35 +66,28 @@
 
     <!-- Resultado + diagnóstico de precisión. -->
     <section id="vista-resultado" class="card" aria-live="polite" hidden>
-      <div class="card-head">
-        <h2>Resultado</h2>
-        <button id="btn-otra-vez" class="btn btn-secondary btn-sm" type="button">
-          Actualizar
-        </button>
+      <div class="result-head">
+        <span id="precision-badge" class="badge">Precisión</span>
+        <button id="btn-otra-vez" class="link-btn" type="button">Actualizar</button>
       </div>
 
-      <div id="precision-badge" class="status geo-manual">Precisión</div>
+      <div class="result-body">
+        <div id="accuracy-dial" class="accuracy-dial geo-manual">
+          <span id="margen" class="accuracy-value">—</span>
+          <span id="accuracy-caption" class="accuracy-caption">margen</span>
+        </div>
 
-      <dl class="data-list">
-        <div>
-          <dt>Latitud</dt>
-          <dd id="lat">—</dd>
+        <div class="result-info">
+          <p id="coords" class="coords">—</p>
+          <p id="explicacion" class="explicacion"></p>
         </div>
-        <div>
-          <dt>Longitud</dt>
-          <dd id="lon">—</dd>
-        </div>
-        <div>
-          <dt>Margen de error</dt>
-          <dd id="margen">—</dd>
-        </div>
-      </dl>
+      </div>
 
       <div class="actions">
         <a id="mapa" class="btn btn-primary" href="#" target="_blank" rel="noopener">
           Abrir mapa
         </a>
-        <button id="btn-zona-resultado" class="btn btn-secondary" type="button">
+        <button id="btn-zona-resultado" class="btn btn-ghost" type="button">
           Cambiar zona
         </button>
       </div>
@@ -81,6 +95,7 @@
 
     <!-- Error con salida manual. -->
     <section id="vista-error" class="card card-error" role="alert" hidden>
+      <span class="card-icon card-icon-error" aria-hidden="true">!</span>
       <h2 id="error-titulo">No pudimos ubicarte</h2>
       <p id="error-texto"></p>
 
@@ -88,7 +103,7 @@
         <button id="btn-reintentar" class="btn btn-primary" type="button">
           Reintentar sin GPS
         </button>
-        <button id="btn-zona-error" class="btn btn-secondary" type="button">
+        <button id="btn-zona-error" class="btn btn-ghost" type="button">
           Elegir zona
         </button>
       </div>

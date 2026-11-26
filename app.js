@@ -25,9 +25,11 @@ var btnZonaError = document.getElementById('btn-zona-error');
 var btnVolverZonas = document.getElementById('btn-volver-zonas');
 
 var precisionBadge = document.getElementById('precision-badge');
-var latTexto = document.getElementById('lat');
-var lonTexto = document.getElementById('lon');
+var accuracyDial = document.getElementById('accuracy-dial');
+var accuracyCaption = document.getElementById('accuracy-caption');
+var coordsTexto = document.getElementById('coords');
 var margenTexto = document.getElementById('margen');
+var explicacionTexto = document.getElementById('explicacion');
 var enlaceMapa = document.getElementById('mapa');
 
 var errorTitulo = document.getElementById('error-titulo');
@@ -115,17 +117,33 @@ function pedirUbicacion(altaPrecision) {
 // Resultado
 // ------------------------------------------------------------
 function pintarResultado(datos) {
-  precisionBadge.className = 'status ' + datos.precision.clase;
+  var esManual = datos.origen === 'manual';
+  var cortos = {
+    alta: 'Calculado por GPS.',
+    media: 'Wi-Fi o antenas.',
+    baja: 'Dirección IP.',
+    manual: 'Coordenadas de ejemplo.'
+  };
+
+  precisionBadge.className = 'badge ' + datos.precision.clase;
   precisionBadge.textContent = datos.precision.texto;
 
-  latTexto.textContent = Number(datos.lat).toFixed(5);
-  lonTexto.textContent = Number(datos.lon).toFixed(5);
+  accuracyDial.className = 'accuracy-dial ' + datos.precision.clase;
+
+  coordsTexto.textContent = 'Lat ' + Number(datos.lat).toFixed(5) +
+    '\nLon ' + Number(datos.lon).toFixed(5);
 
   if (typeof datos.accuracy === 'number' && isFinite(datos.accuracy)) {
     margenTexto.textContent = '±' + Math.round(datos.accuracy) + ' m';
+    accuracyCaption.textContent = 'margen';
   } else {
     margenTexto.textContent = '—';
+    accuracyCaption.textContent = 'sin GPS';
   }
+
+  explicacionTexto.textContent = esManual
+    ? 'Coordenadas de ejemplo.'
+    : (cortos[datos.precision.nivel] || datos.precision.detalle);
 
   enlaceMapa.href = urlMapa(datos.lat, datos.lon);
 }
@@ -171,7 +189,7 @@ function pintarError(error) {
     ? 'Reintentar sin GPS'
     : 'Reintentar sin alta precisión';
 
-  btnZonaError.className = sinReintento ? 'btn btn-primary' : 'btn btn-secondary';
+  btnZonaError.className = sinReintento ? 'btn btn-primary' : 'btn btn-ghost';
 }
 
 // ------------------------------------------------------------
