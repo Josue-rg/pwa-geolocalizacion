@@ -30,14 +30,19 @@ var GeoHelper = (function () {
       return Promise.resolve('desconocido');
     }
 
-    return navigator.permissions
-      .query({ name: 'geolocation' })
-      .then(function (estado) {
-        return estado.state;
-      })
-      .catch(function () {
-        return 'desconocido';
-      });
+    try {
+      return navigator.permissions
+        .query({ name: 'geolocation' })
+        .then(function (estado) {
+          return estado.state;
+        })
+        .catch(function () {
+          return 'desconocido';
+        });
+    } catch (error) {
+      // Algunos navegadores lanzan el error de forma síncrona.
+      return Promise.resolve('desconocido');
+    }
   }
 
   // Envuelve getCurrentPosition() en una promesa reutilizable.

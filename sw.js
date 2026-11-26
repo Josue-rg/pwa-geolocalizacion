@@ -4,7 +4,7 @@
 // Sin librerías y sin async/await.
 // ============================================================
 
-var CACHE = 'ubicacion-v1';
+var CACHE = 'ubicacion-v2';
 
 // Rutas relativas: funcionan en GitHub Pages (/pwa-geolocalizacion/).
 var SHELL = [
